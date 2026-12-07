@@ -25,9 +25,6 @@ on:
       source_repo:
         description: GitHub repo source for the app under test
         default: Mohit-Joshi-dev/Testing-Hub
-      app_id:
-        description: iOS bundle ID for Testing Hub app
-        default: com.testinghub.app
 
 jobs:
   test:
