@@ -17,7 +17,20 @@
       "Bash(git init *)",
       "Bash(git add *)",
       "Bash(gh repo *)",
-      "Bash(git remote *)"
+      "Bash(git remote *)",
+      "Bash(git branch *)",
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "Bash(git pull *)",
+      "Bash(git stash *)",
+      "Bash(curl -s \"https://api.github.com/repos/pierridotite/mobile-agent-testers/contents/.github/workflows/agent-testers.yml\")",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(data['content']\\) | base64 -d\")",
+      "Bash(gh workflow *)",
+      "Bash(curl -s \"https://api.github.com/repos/Mohit-Joshi-dev/Testing-Hub/contents/.github/workflows/agent-testers.yml\" -H \"Accept: application/vnd.github+json\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s \"https://raw.githubusercontent.com/pierridotite/mobile-agent-testers/main/.github/workflows/agent-testers.yml\")",
+      "Read(//tmp/**)",
+      "Bash(python3 *)"
     ]
   }
 }
