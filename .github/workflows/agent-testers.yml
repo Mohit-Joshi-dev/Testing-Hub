@@ -1,39 +1,62 @@
-name: Agent testers
+
+name: Agent Testers
 
 on:
   workflow_dispatch:
     inputs:
       android_personas:
         description: Android personas from personas.json
+        required: false
         default: "anna,malik"
+        type: string
+
       ios_personas:
         description: iOS personas from personas.json
+        required: false
         default: "clara,jonas"
+        type: string
+
       web_personas:
-        default: "none"
         description: Web personas
+        required: false
+        default: "none"
+        type: string
+
       web_url:
-        default: ""
         description: Web app URL
+        required: false
+        default: ""
+        type: string
 
 jobs:
   test:
+    name: Run iOS Agent Tester
     runs-on: macos-latest
-    strategy:
-      matrix:
-        platform: [ios]
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           repository: Mohit-Joshi-dev/Testing-Hub
+          path: Testing-Hub
 
-      - name: Install dependencies
+      - name: Verify Xcode Project
         run: |
-          cd agenticai
-          xcodebuild build -project agenticai.xcodeproj -scheme TestingHub
+          echo "Searching for Xcode project..."
+          find Testing-Hub -maxdepth 4 \
+            \( -name "*.xcodeproj" -o -name "*.xcworkspace" \)
 
-      - name: Run iOS tester
+      - name: Build iOS Application
+        run: |
+          cd Testing-Hub/agenticai
+
+          xcodebuild build \
+            -project agenticai.xcodeproj \
+            -scheme TestingHub \
+            -destination 'generic/platform=iOS Simulator'
+
+      - name: Run iOS Tester
         run: |
           echo "Running iOS tester on Testing Hub app"
           echo "Bundle ID: com.testinghub.app"
+          echo "Selected iOS personas: ${{ inputs.ios_personas }}"
