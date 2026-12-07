@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_context-mode_context-mode__ctx_batch_execute",
+      "mcp__plugin_context-mode_context-mode__ctx_fetch_and_index",
+      "mcp__plugin_context-mode_context-mode__ctx_search",
+      "WebSearch",
+      "Bash(curl -s \"https://raw.githubusercontent.com/pierridotite/mobile-agent-testers/main/demo-app/BUGS.md\")",
+      "Bash(curl -s \"https://api.github.com/repos/pierridotite/mobile-agent-testers/contents/demo-app\")",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(item['name'], item['type']\\) for item in data]\")",
+      "Bash(curl -s \"https://api.github.com/repos/pierridotite/mobile-agent-testers/contents/docs\")",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); [print\\(item['name']\\) for item in data]\")",
+      "Bash(curl -s \"https://api.github.com/repos/pierridotite/mobile-agent-testers/contents/docs/examples.md\")",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(json.dumps\\(data, indent=2\\)[:3000]\\)\")",
+      "Bash(curl -s \"https://api.github.com/repos/pierridotite/mobile-agent-testers/contents/demo-app/app.json\")",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(json.dumps\\(data, indent=2\\)\\)\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(gh repo *)",
+      "Bash(git remote *)"
+    ]
+  }
+}
