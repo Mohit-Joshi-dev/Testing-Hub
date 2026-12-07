@@ -1,26 +1,73 @@
 
-- name: Locate Xcode Project
-  id: locate
-  run: |
-    echo "Searching for Xcode projects..."
+name: Agent Testers
 
-    find Testing-Hub -type d \
-      \( -name "*.xcodeproj" -o -name "*.xcworkspace" \)
+on:
+  workflow_dispatch:
+    inputs:
+      android_personas:
+        description: Android personas from personas.json
+        required: false
+        default: "anna,malik"
+        type: string
 
-    PROJECT=$(find Testing-Hub -type d \
-      -name "agenticai.xcodeproj" -print -quit)
+      ios_personas:
+        description: iOS personas from personas.json
+        required: false
+        default: "clara,jonas"
+        type: string
 
-    if [ -z "$PROJECT" ]; then
-      echo "::error::agenticai.xcodeproj not found in Testing-Hub repository"
-      exit 1
-    fi
+      web_personas:
+        description: Web personas
+        required: false
+        default: "none"
+        type: string
 
-    echo "project_path=$PROJECT" >> "$GITHUB_OUTPUT"
-    echo "Found project: $PROJECT"
+      web_url:
+        description: Web app URL
+        required: false
+        default: ""
+        type: string
 
-- name: Build iOS Application
-  run: |
-    xcodebuild build \
-      -project "${{ steps.locate.outputs.project_path }}" \
-      -scheme TestingHub \
-      -destination 'generic/platform=iOS Simulator'
+jobs:
+  test:
+    name: Run iOS Agent Tester
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          repository: Mohit-Joshi-dev/Testing-Hub
+          path: Testing-Hub
+
+      - name: Locate Xcode Project
+        id: locate
+        run: |
+          echo "Searching for Xcode projects..."
+
+          find Testing-Hub -type d \
+            \( -name "*.xcodeproj" -o -name "*.xcworkspace" \)
+
+          PROJECT=$(find Testing-Hub -type d \
+            -name "agenticai.xcodeproj" -print -quit)
+
+          if [ -z "$PROJECT" ]; then
+            echo "::error::agenticai.xcodeproj not found"
+            exit 1
+          fi
+
+          echo "project_path=$PROJECT" >> "$GITHUB_OUTPUT"
+          echo "Found project: $PROJECT"
+
+      - name: Build iOS Application
+        run: |
+          xcodebuild build \
+            -project "${{ steps.locate.outputs.project_path }}" \
+            -scheme TestingHub \
+            -destination 'generic/platform=iOS Simulator'
+
+      - name: Run iOS Tester
+        run: |
+          echo "Running iOS tester on Testing Hub app"
+          echo "Bundle ID: com.testinghub.app"
+          echo "Selected iOS personas: ${{ inputs.ios_personas }}"
