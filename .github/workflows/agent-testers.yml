@@ -52,3 +52,12 @@ jobs:
           echo "Running iOS tester on Testing Hub app"
           echo "Bundle ID: com.testinghub.app"
           echo "Selected iOS personas: ${{ inputs.ios_personas }}"
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-test-results
+          path: runs/
+          if-no-files-found: warn
+          retention-days: 30
