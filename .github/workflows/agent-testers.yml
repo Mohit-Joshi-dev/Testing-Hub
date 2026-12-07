@@ -40,30 +40,11 @@ jobs:
           repository: Mohit-Joshi-dev/Testing-Hub
           path: Testing-Hub
 
-      - name: Locate Xcode Project
-        id: locate
-        run: |
-          echo "Searching for Xcode projects..."
-
-          find Testing-Hub -type d \
-            \( -name "*.xcodeproj" -o -name "*.xcworkspace" \)
-
-          PROJECT=$(find Testing-Hub -type d \
-            -name "agenticai.xcodeproj" -print -quit)
-
-          if [ -z "$PROJECT" ]; then
-            echo "::error::agenticai.xcodeproj not found"
-            exit 1
-          fi
-
-          echo "project_path=$PROJECT" >> "$GITHUB_OUTPUT"
-          echo "Found project: $PROJECT"
-
       - name: Build iOS Application
         run: |
           xcodebuild build \
-            -project "${{ steps.locate.outputs.project_path }}" \
-            -scheme TestingHub \
+            -project Testing-Hub/agenticai.xcodeproj \
+            -scheme agenticai \
             -destination 'generic/platform=iOS Simulator'
 
       - name: Run iOS Tester
